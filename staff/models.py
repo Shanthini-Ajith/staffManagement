@@ -40,6 +40,13 @@ class StaffProfile(models.Model):
         on_delete=models.CASCADE,
         related_name='staff_profile'
     )
+    department = models.ForeignKey(
+        Department,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='staff_members'
+    )
     employee_id = models.CharField(max_length=20, unique=True, editable=False)
     designation = models.CharField(max_length=100)
     date_of_joining = models.DateField()

@@ -80,8 +80,12 @@ WSGI_APPLICATION = 'staff_management.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'staff_management_db',
+        'USER': 'staff_admin',
+        'PASSWORD': 'staff@123',
+        'HOST': 'localhost',
+        'PORT': '5432',
     }
 }
 
@@ -188,8 +192,9 @@ SIMPLE_JWT = {
 
 # CORS Configuration
 CORS_ALLOW_ALL_ORIGINS = True
+CORS_ALLOW_CREDENTIALS = True
 # For production, use specific origins:
-# CORS_ALLOWED_ORIGINS = os.getenv('CORS_ALLOWED_ORIGINS', '').split(',')
+#CORS_ALLOWED_ORIGINS = os.getenv('CORS_ALLOWED_ORIGINS', '').split(',')
 
 # Django Filter Configuration
 DJANGO_FILTERS_VERBOSITY = 'auto'
